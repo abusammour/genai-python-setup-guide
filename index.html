@@ -76,13 +76,13 @@ python3 --version   # Windows: py --version</code></pre></div>
     <section id="clone">
       <h2>2. Clone the repo</h2>
       <div class="code"><pre><code>git clone https://github.com/abusammour/genai-openai-python-training.git
-cd genai-openai-python-training/day1</code></pre></div>
-      <p>Each training day lives in its own folder. Stay inside <code>day1</code> for all the steps below.</p>
+cd genai-openai-python-training/day1   # use day2 for Day 2</code></pre></div>
+      <p>Each training day lives in its own folder with its own README. Stay inside that day's folder for all the steps below.</p>
     </section>
 
     <section id="env">
       <h2>3. Add your API key</h2>
-      <p>The repo ships a template called <code>.env.example</code>. Copy it to <code>.env</code> in the <code>day1</code> folder, next to <code>config.py</code>:</p>
+      <p>The repo ships a template called <code>.env.example</code>. Copy it to <code>.env</code> in the day's folder (<code>day1</code>, <code>day2</code>), next to <code>config.py</code>:</p>
       <h3>macOS</h3>
       <div class="code"><pre><code>cp .env.example .env</code></pre></div>
       <h3>Windows (PowerShell)</h3>
@@ -91,7 +91,7 @@ cd genai-openai-python-training/day1</code></pre></div>
       <div class="code"><pre><code>OPENAI_API_KEY="sk-..."
 MODEL_NAME="gpt-4o-mini"
 TEXT_EMBEDDING_MODEL="text-embedding-3-small"</code></pre></div>
-      <div class="note"><strong>Never commit your key.</strong> <code>.env</code> is already in <code>.gitignore</code>, so Git ignores it. Keep it in the <code>day1</code> folder only, not in a sub-folder.</div>
+      <div class="note"><strong>Never commit your key.</strong> <code>.env</code> is already in <code>.gitignore</code>, so Git ignores it. Keep it in the day's folder only, not in a sub-folder.</div>
     </section>
 
     <section id="venv">
@@ -138,7 +138,7 @@ source .venv/bin/activate</code></pre></div>
       <h3>Quick checklist</h3>
       <ul class="check">
         <li>&#9744; <code>(.venv)</code> shows in the terminal prompt</li>
-        <li>&#9744; <code>.env</code> exists in the <code>day1</code> folder with your key</li>
+        <li>&#9744; <code>.env</code> exists in the day's folder with your key</li>
         <li>&#9744; The demo prints output without errors</li>
       </ul>
     </section>
