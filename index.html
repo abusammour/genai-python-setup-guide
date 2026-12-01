@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New Laptop Setup – GenAI with Python (Day 1)</title>
+  <title>New Laptop Setup – GenAI with Python (Days 1–5)</title>
   <style>
     :root {
       --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #57606a;
@@ -39,7 +39,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <h1>New Laptop Setup: GenAI with Python (Day 1)</h1>
+    <h1>New Laptop Setup: GenAI with Python (Days 1–5)</h1>
     <p>Go from a fresh laptop to running your first OpenAI demo in about 15 minutes. Works on macOS and Windows.</p>
   </header>
 
@@ -53,6 +53,7 @@
         <li><a href="#vscode">Open in VS Code</a></li>
         <li><a href="#install">Install packages</a></li>
         <li><a href="#run">Run a demo</a></li>
+        <li><a href="#switch">Switch between days</a></li>
         <li><a href="#trouble">Troubleshooting</a></li>
       </ol>
     </nav>
@@ -76,7 +77,7 @@ python3 --version   # Windows: py --version</code></pre></div>
     <section id="clone">
       <h2>2. Clone the repo</h2>
       <div class="code"><pre><code>git clone https://github.com/abusammour/genai-openai-python-training.git
-cd genai-openai-python-training/day1   # use day2 for Day 2</code></pre></div>
+cd genai-openai-python-training/day1   # or day2 ... day5</code></pre></div>
       <p>Each training day lives in its own folder with its own README. Stay inside that day's folder for all the steps below.</p>
     </section>
 
@@ -120,15 +121,16 @@ source .venv/bin/activate</code></pre></div>
 
     <section id="install">
       <h2>6. Install the packages</h2>
-      <p>With <code>(.venv)</code> active, one command installs everything the demos need:</p>
+      <p>With <code>(.venv)</code> active, one command installs everything that day needs. Each day has its own <code>requirements.txt</code>:</p>
       <div class="code"><pre><code>python -m pip install -r requirements.txt</code></pre></div>
-      <p>This installs <code>openai</code>, <code>numpy</code>, <code>matplotlib</code>, <code>seaborn</code>, <code>tiktoken</code> and <code>python-dotenv</code>.</p>
+      <p>For Day 1 this installs <code>openai</code>, <code>numpy</code>, <code>matplotlib</code>, <code>seaborn</code>, <code>tiktoken</code> and <code>python-dotenv</code>. Later days add LangChain, FAISS, ChromaDB and LangGraph.</p>
     </section>
 
     <section id="run">
       <h2>7. Run a demo</h2>
+      <p>Day 1 example:</p>
       <div class="code"><pre><code>python 00_tokens/demo01_token_visual.py</code></pre></div>
-      <p>Other demos live in these folders:</p>
+      <p>Other Day 1 demos live in these folders. Days 2 to 5 have their own folders, and each day's README lists its demos:</p>
       <ul>
         <li><code>02_Embeddings_in_Practice</code></li>
         <li><code>03_Robust_GenAI_Calls</code></li>
@@ -143,10 +145,33 @@ source .venv/bin/activate</code></pre></div>
       </ul>
     </section>
 
+    <section id="switch">
+      <h2>8. Switch between days</h2>
+      <p>Each day has its <strong>own</strong> <code>.venv</code>, <code>.env</code> and <code>requirements.txt</code>. Set a day up once with steps 3, 4 and 6. After that, switching is: deactivate, change folder, activate.</p>
+      <h3>macOS / Linux</h3>
+      <div class="code"><pre><code>deactivate
+cd ../day4
+source .venv/bin/activate</code></pre></div>
+      <h3>Windows (PowerShell)</h3>
+      <div class="code"><pre><code>deactivate
+cd ..\day4
+.venv\Scripts\Activate.ps1</code></pre></div>
+      <p>Every day's prompt says <code>(.venv)</code>, so the prefix doesn't tell you which day is active. Check the path:</p>
+      <div class="code"><pre><code>python -c "import sys; print(sys.prefix)"</code></pre></div>
+      <p>The output should end in the day you want, for example <code>.../day4/.venv</code>.</p>
+      <h3>VS Code</h3>
+      <ol>
+        <li>Use <strong>File, then Open Folder</strong> and pick the <strong>day folder</strong> (for example <code>day4</code>), not the repo root.</li>
+        <li>If the interpreter isn't picked automatically, run <strong>Python: Select Interpreter</strong> and choose the one inside that day's <code>.venv</code>.</li>
+        <li>Open a new terminal so it activates that venv.</li>
+      </ol>
+      <div class="note">Reuse your API key: <code>cp ../day1/.env .env</code> (Windows: <code>Copy-Item ..\day1\.env .env</code>) saves pasting it into every day's folder.</div>
+    </section>
+
     <section id="trouble">
-      <h2>8. Troubleshooting</h2>
+      <h2>9. Troubleshooting</h2>
       <ul>
-        <li><strong><code>ModuleNotFoundError</code>:</strong> the venv isn't active, or packages aren't installed. Activate it and rerun step 6.</li>
+        <li><strong><code>ModuleNotFoundError</code>:</strong> the venv isn't active, the wrong day's venv is active, or packages aren't installed. Check <code>sys.prefix</code> (step 8), then rerun step 6.</li>
         <li><strong><code>ImportError: cannot import name 'UTC'</code>:</strong> your Python is older than 3.11. Install 3.13 and recreate <code>.venv</code>.</li>
         <li><strong>401 / "Incorrect API key":</strong> check <code>.env</code> for typos, stray spaces or missing quotes.</li>
         <li><strong>Key is <code>None</code>:</strong> <code>.env</code> is in the wrong folder. It must sit next to <code>config.py</code>.</li>
@@ -155,7 +180,7 @@ source .venv/bin/activate</code></pre></div>
     </section>
   </main>
 
-  <footer>Setup guide for the GenAI with Python hands-on lab, Day 1.</footer>
+  <footer>Setup guide for the GenAI with Python hands-on labs, Days 1–5.</footer>
 
   <script>
     // Add a "Copy" button to every code block.
