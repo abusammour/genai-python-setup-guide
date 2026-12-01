@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Laptop Setup – GenAI with Python (Day 1)</title>
+  <style>
+    :root {
+      --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #57606a;
+      --accent: #0b5cad; --border: #d0d7de; --code-bg: #0d1117; --code-text: #e6edf3;
+      --warn-bg: #fff8c5; --warn-border: #9a6700;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; z-index: 10; }
+    header { background: var(--accent); color: #fff; padding: 2rem 1rem; }
+    header h1 { margin: 0 0 .25rem; font-size: 1.75rem; }
+    header p { margin: 0; max-width: 60ch; }
+    main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+    nav ol { columns: 2; padding-left: 1.25rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    h3 { margin: 1rem 0 .25rem; font-size: 1rem; color: var(--muted); }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fd8c00; outline-offset: 2px; }
+    .code { position: relative; margin: .5rem 0 1rem; }
+    pre { margin: 0; padding: 1rem 4.5rem 1rem 1rem; background: var(--code-bg); color: var(--code-text); border-radius: 6px; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; }
+    p code, li code { background: #eaeef2; padding: .1rem .35rem; border-radius: 4px; }
+    .copy { position: absolute; top: 8px; right: 8px; background: #30363d; color: #fff; border: 1px solid #6e7681; border-radius: 4px; padding: .25rem .6rem; cursor: pointer; font-size: .8rem; }
+    .copy:hover { background: #484f58; }
+    .note { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: .5rem .75rem; border-radius: 4px; margin: .75rem 0; }
+    .check li { margin: .25rem 0; }
+    footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2.5rem; font-size: .9rem; }
+    @media (max-width: 600px) { nav ol { columns: 1; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <h1>New Laptop Setup: GenAI with Python (Day 1)</h1>
+    <p>Go from a fresh laptop to running your first OpenAI demo in about 15 minutes. Works on macOS and Windows.</p>
+  </header>
+
+  <main id="main">
+    <nav aria-label="Steps">
+      <ol>
+        <li><a href="#tools">Install the tools</a></li>
+        <li><a href="#clone">Clone the repo</a></li>
+        <li><a href="#env">Add your API key</a></li>
+        <li><a href="#venv">Create the virtual env</a></li>
+        <li><a href="#vscode">Open in VS Code</a></li>
+        <li><a href="#install">Install packages</a></li>
+        <li><a href="#run">Run a demo</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li>
+      </ol>
+    </nav>
+
+    <section id="tools">
+      <h2>1. Install the tools</h2>
+      <p>You need <strong>Git</strong>, <strong>Python 3.11 or newer</strong> (3.13 recommended) and <strong>Visual Studio Code</strong>.</p>
+      <h3>macOS (Homebrew)</h3>
+      <div class="code"><pre><code>brew install git python@3.13
+brew install --cask visual-studio-code</code></pre></div>
+      <h3>Windows (PowerShell)</h3>
+      <div class="code"><pre><code>winget install Git.Git
+winget install Python.Python.3.13
+winget install Microsoft.VisualStudioCode</code></pre></div>
+      <p>Close and reopen the terminal afterwards, then confirm the install:</p>
+      <div class="code"><pre><code>git --version
+python3 --version   # Windows: py --version</code></pre></div>
+      <p>In VS Code, install the <strong>Python</strong> extension (Extensions icon, search "Python", publisher Microsoft).</p>
+    </section>
+
+    <section id="clone">
+      <h2>2. Clone the repo</h2>
+      <div class="code"><pre><code>git clone https://github.com/abusammour/genai-openai-python-training-day1.git
+cd genai-openai-python-training-day1</code></pre></div>
+    </section>
+
+    <section id="env">
+      <h2>3. Add your API key</h2>
+      <p>The repo ships a template called <code>.env.example</code>. Copy it to <code>.env</code> in the project root, next to <code>config.py</code>:</p>
+      <h3>macOS</h3>
+      <div class="code"><pre><code>cp .env.example .env</code></pre></div>
+      <h3>Windows (PowerShell)</h3>
+      <div class="code"><pre><code>Copy-Item .env.example .env</code></pre></div>
+      <p>Open <code>.env</code> and replace <code>&lt;YOUR_OPENAI_API_KEY&gt;</code> with the key you were given:</p>
+      <div class="code"><pre><code>OPENAI_API_KEY="sk-..."
+MODEL_NAME="gpt-4o-mini"
+TEXT_EMBEDDING_MODEL="text-embedding-3-small"</code></pre></div>
+      <div class="note"><strong>Never commit your key.</strong> <code>.env</code> is already in <code>.gitignore</code>, so Git ignores it. Keep it in the project root only, not in a sub-folder.</div>
+    </section>
+
+    <section id="venv">
+      <h2>4. Create the virtual environment</h2>
+      <p>A virtual environment keeps this project's packages separate from the rest of your machine. You only do this once.</p>
+      <h3>macOS / Linux</h3>
+      <div class="code"><pre><code>python3.13 -m venv .venv
+source .venv/bin/activate</code></pre></div>
+      <h3>Windows (PowerShell)</h3>
+      <div class="code"><pre><code>py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1</code></pre></div>
+      <p>Your prompt should now start with <code>(.venv)</code>.</p>
+      <div class="note">On Windows, if activation is blocked, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, then try again.</div>
+    </section>
+
+    <section id="vscode">
+      <h2>5. Open in VS Code and pick the interpreter</h2>
+      <div class="code"><pre><code>code .</code></pre></div>
+      <ol>
+        <li>Press <code>Ctrl+Shift+P</code> (macOS: <code>Cmd+Shift+P</code>).</li>
+        <li>Choose <strong>Python: Select Interpreter</strong>.</li>
+        <li>Pick the one inside <code>.venv</code> (marked "Recommended").</li>
+      </ol>
+      <p>If the palette doesn't appear, don't worry. Python commands in the terminal still work.</p>
+    </section>
+
+    <section id="install">
+      <h2>6. Install the packages</h2>
+      <p>With <code>(.venv)</code> active, one command installs everything the demos need:</p>
+      <div class="code"><pre><code>python -m pip install -r requirements.txt</code></pre></div>
+      <p>This installs <code>openai</code>, <code>numpy</code>, <code>matplotlib</code>, <code>seaborn</code>, <code>tiktoken</code> and <code>python-dotenv</code>.</p>
+    </section>
+
+    <section id="run">
+      <h2>7. Run a demo</h2>
+      <div class="code"><pre><code>python 00_tokens/demo01_token_visual.py</code></pre></div>
+      <p>Other demos live in these folders:</p>
+      <ul>
+        <li><code>02_Embeddings_in_Practice</code></li>
+        <li><code>03_Robust_GenAI_Calls</code></li>
+        <li><code>04_Text_Generation_Pipeline</code></li>
+      </ul>
+      <p>In each folder, the file ending in <code>_complete.py</code> is the finished solution. The other is the exercise with TODOs.</p>
+      <h3>Quick checklist</h3>
+      <ul class="check">
+        <li>&#9744; <code>(.venv)</code> shows in the terminal prompt</li>
+        <li>&#9744; <code>.env</code> exists in the project root with your key</li>
+        <li>&#9744; The demo prints output without errors</li>
+      </ul>
+    </section>
+
+    <section id="trouble">
+      <h2>8. Troubleshooting</h2>
+      <ul>
+        <li><strong><code>ModuleNotFoundError</code>:</strong> the venv isn't active, or packages aren't installed. Activate it and rerun step 6.</li>
+        <li><strong><code>ImportError: cannot import name 'UTC'</code>:</strong> your Python is older than 3.11. Install 3.13 and recreate <code>.venv</code>.</li>
+        <li><strong>401 / "Incorrect API key":</strong> check <code>.env</code> for typos, stray spaces or missing quotes.</li>
+        <li><strong>Key is <code>None</code>:</strong> <code>.env</code> is in the wrong folder. It must sit next to <code>config.py</code>.</li>
+        <li><strong>Deleted <code>.venv</code>?</strong> Repeat steps 4 and 6.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Setup guide for the GenAI with Python hands-on lab, Day 1.</footer>
+
+  <script>
+    // Add a "Copy" button to every code block.
+    document.querySelectorAll(".code").forEach((block) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy";
+      button.textContent = "Copy";
+      button.setAttribute("aria-label", "Copy code to clipboard");
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(block.querySelector("code").innerText);
+        button.textContent = "Copied!";
+        setTimeout(() => (button.textContent = "Copy"), 1500);
+      });
+      block.appendChild(button);
+    });
+  </script>
+</body>
+</html>
